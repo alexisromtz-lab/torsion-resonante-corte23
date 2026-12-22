@@ -37,3 +37,5 @@
 - Licencia dual: código y tests GPL-3.0-or-later (`LICENSE`); nota, recibo,
   numeradores \(N_M(t)\), salidas y manifiestos CC BY 4.0
   (`LICENSE-CC-BY-4.0.txt`).
+- Zenodo: `10.5281/zenodo.25540905` — https://zenodo.org/records/25540905
+  (DOI de concepto: `10.5281/zenodo.25540904`).

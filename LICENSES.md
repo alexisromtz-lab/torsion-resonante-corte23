@@ -35,4 +35,4 @@ La atribución requerida por CC BY 4.0 es: **José Alexis Román Martínez
 (ORCID 0009-0001-9116-075X), Platino Labs**, obra
 `torsion-resonante-corte23` v1.0.0, con enlace al repositorio
 <https://github.com/alexisromtz-lab/torsion-resonante-corte23> y al DOI de
-Zenodo cuando exista.
+Zenodo `10.5281/zenodo.25540905` (concepto `10.5281/zenodo.25540904`).

@@ -6,7 +6,9 @@
 **Correo de registro:** <alexis_romtz@hotmail.com>
 **GitHub:** <https://github.com/alexisromtz-lab>
 **Repositorio de esta edición:**
-<https://github.com/alexisromtz-lab/torsion-resonante-corte23>
+<https://github.com/alexisromtz-lab/torsion-resonante-corte23>  
+**DOI Zenodo (v1.0.0):** <https://doi.org/10.5281/zenodo.25540905> (registro
+<https://zenodo.org/records/25540905>; concepto `10.5281/zenodo.25540904`)
 
 Este acta deja rastro verificable del trabajo y de sus sellos. No es por sí
 misma un DOI ni un depósito público; los sellos permiten comprobar que los

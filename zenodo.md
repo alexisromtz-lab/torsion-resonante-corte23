@@ -14,7 +14,9 @@
 - **Licencia del registro:** CC BY 4.0 para la nota, el recibo, los numeradores
   \(N_M(t)\), las salidas y los manifiestos; el código y los tests se
   distribuyen bajo **GPLv3 (GPL-3.0-or-later)**. Ver `LICENSES.md`.
-- **DOI:** `[DOI pendiente de depósito]`
+- **DOI (versión v1.0.0):** `10.5281/zenodo.25540905` — https://doi.org/10.5281/zenodo.25540905
+- **DOI de concepto:** `10.5281/zenodo.25540904` — https://doi.org/10.5281/zenodo.25540904
+- **Registro Zenodo:** https://zenodo.org/records/25540905
 - **Repositorio:** <https://github.com/alexisromtz-lab/torsion-resonante-corte23>
   (tag `v1.0.0`)
 
@@ -86,3 +88,8 @@ ZENODO_TOKEN=... python3.12 depositar_zenodo.py --ejecutar
 ```
 
 Metadatos JSON completos: `.zenodo.json`.
+
+**Estado:** publicado en Zenodo el 2026-12-22 (registro `25540905`; DOI de
+versión `10.5281/zenodo.25540905`, concepto `10.5281/zenodo.25540904`).
+Archivos del registro: `torsion-resonante-corte23-v1.0.0.tar.gz` y
+`SHA256SUMS_PUBLICACION.txt`.

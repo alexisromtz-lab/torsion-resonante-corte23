@@ -424,3 +424,17 @@ isospectralidad universal de gemelos para todo \(p\nmid n,s\); (3) extender la
 fórmula de \(R_M\) a \(m=6\) y clasificar órbitas `det=8/det=9`; (4) sustituir
 el DP de \(K_m\) por una fórmula de momentos análoga a \(R_{K_m}(n)\),
 incluyendo las capas intermedias.
+
+---
+
+## 9. Materiales y cita
+
+- **Repositorio:** <https://github.com/alexisromtz-lab/torsion-resonante-corte23>
+  (tag `v1.0.0`).
+- **DOI Zenodo (v1.0.0):**
+  [10.5281/zenodo.25540905](https://doi.org/10.5281/zenodo.25540905) ·
+  **DOI de concepto:**
+  [10.5281/zenodo.25540904](https://doi.org/10.5281/zenodo.25540904) ·
+  **Registro:** <https://zenodo.org/records/25540905>.
+- **Licencia:** código y tests `GPL-3.0-or-later`; nota, recibo, numeradores
+  \(N_M(t)\), salidas y manifiestos `CC-BY-4.0`.

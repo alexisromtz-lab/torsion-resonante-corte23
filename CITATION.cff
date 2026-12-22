@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Si usas este paquete, cita la release v1.0.0 y el DOI de Zenodo cuando exista."
+message: "Si usas este paquete, cita la release v1.0.0 y el DOI de Zenodo 10.5281/zenodo.25540905."
 title: "Corte 23 — Torsión resonante: fórmula exacta de R_M(n), gemelos universales, DP de K_m y función generatriz racional"
 abstract: >-
   Nota autocontenida y paquete reproducible del Corte 23 de la línea de
@@ -45,3 +45,4 @@ keywords:
   - reproducibility
 version: 1.0.0
 date-released: "2026-12-22"
+doi: "10.5281/zenodo.25540905"
