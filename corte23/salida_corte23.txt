@@ -1,0 +1,98 @@
+CORTE 23 - FORMULA EXACTA DE R_M(n) POR SUBMATRICES DE SOPORTES,
+GEMELOS UNIVERSALES n=8/s=2,3/p<=17, DP DE K_m (K11 p2, K13),
+JERARQUIA EXACTA (GEMELOS NUEVOS) Y FUNCION GENERATRIZ / beta
+script_sha256=c23c8269afd3248a2d0df4c86eb4f5b82b8e16e20b93e1cbf86d49fa419d9319
+python=3.12.13
+
+== 1. FORMULA EXACTA DE R_M(n) POR SUBMATRICES DE SOPORTES Y CUASIPOLINOMIO ==
+  A=[M|1] (m x d); r_Z(S)=rank_Q(A_{S,Z}); c_Z(T)=Mobius de r_Z; g_Z(W)=sum_{T sup W} c_Z(T)
+  H_n(W,K)=sum_{V sub K} (-1)^{|K|-|V|} n^{|V|-rho(W,V)} prod_i gcd(s_i(W,V), n)
+  R_M(n)=sum_{Z!=vacio} sum_{W sub [m]} g_Z(W)(-1)^{|W|} H_n(W,[d]\Z)
+  s_i(W,V): factores invariantes (SNF) de la submatriz de soportes A_{W,V}
+  validacion formula vs recorrido directo: 15 casos, todos=True
+  cuasipolinomio canonico (periodo L, grado deg, R(r+kL)=sum_j Delta[r][j] C(k,j)):
+  K4: L=3 grado=4 R(2..6)=[47, 322, 1131, 2888, 6133]
+    r=1 (n=1+3k): Delta=[0, 1131, 9270, 17820, 9720]
+    r=2 (n=2+3k): Delta=[47, 2841, 14130, 21060, 9720]
+    r=3 (n=3+3k): Delta=[322, 5811, 20070, 24300, 9720]
+  clase A: L=4 grado=5 R(2..6)=[105, 1172, 5405, 17264, 43989]
+    r=1 (n=1+4k): Delta=[0, 17264, 310240, 1215360, 1658880, 737280]
+    r=2 (n=2+4k): Delta=[105, 43884, 498880, 1560960, 1843200, 737280]
+    r=3 (n=3+4k): Delta=[1172, 95344, 756640, 1952640, 2027520, 737280]
+    r=4 (n=4+4k): Delta=[5405, 184604, 1095040, 2390400, 2211840, 737280]
+  clase B: L=4 grado=5 R(2..6)=[119, 1240, 5677, 17912, 45295]
+    r=1 (n=1+4k): Delta=[0, 17912, 314400, 1219584, 1658880, 737280]
+    r=2 (n=2+4k): Delta=[119, 45176, 504096, 1565184, 1843200, 737280]
+    r=3 (n=3+4k): Delta=[1240, 97544, 762912, 1956864, 2027520, 737280]
+    r=4 (n=4+4k): Delta=[5677, 187976, 1102368, 2394624, 2211840, 737280]
+  clase C: L=4 grado=5 R(2..6)=[122, 1244, 5680, 17904, 45258]
+    r=1 (n=1+4k): Delta=[0, 17904, 314144, 1219200, 1658880, 737280]
+    r=2 (n=2+4k): Delta=[122, 45136, 503744, 1564800, 1843200, 737280]
+    r=3 (n=3+4k): Delta=[1244, 97456, 762464, 1956480, 2027520, 737280]
+    r=4 (n=4+4k): Delta=[5680, 187808, 1101824, 2394240, 2211840, 737280]
+  clase D: L=4 grado=5 R(2..6)=[125, 1268, 5761, 18096, 45633]
+    r=1 (n=1+4k): Delta=[0, 18096, 315296, 1220352, 1658880, 737280]
+    r=2 (n=2+4k): Delta=[125, 45508, 505184, 1565952, 1843200, 737280]
+    r=3 (n=3+4k): Delta=[1268, 98080, 764192, 1957632, 2027520, 737280]
+    r=4 (n=4+4k): Delta=[5761, 188756, 1103840, 2395392, 2211840, 737280]
+  verificacion: R_M completa igual en gemelos K4/rep96 y K5/SPARSE (n=1..360)
+  Teorema K_m: R_{K_m}(n) = suma_zx C(m,zx)[(zx+1)X_k+N0_k 1_{k>=1}-(gcd(k-1,n)-1)]
+    + suma_z C(m,z)[z T_k + X_k] (z>=2) + C(m,1)[T_{m-1}-(n-gcd(m-2,n))+X_{m-1}],
+    k=m-z; N0_k=((n-1)^k+(n-1)(-1)^k)/n; X_k=(n-1)^k-N0_k; T_k=(n-1)^k(n-2)+N0_k
+  validacion K_m formula vs directo: 14 casos, todos=True
+  R_{K_m}(2..6): K4=[47, 322, 1131, 2888, 6133]; K5=[105, 1172, 5405, 17264, 43989]; K6=[255, 4034, 24997, 99796, 305685]; K9=[2805, 150200, 2212905, 17368000, 92430157]; K10=[6143, 490690, 9653985, 94863344, 606599941]; K11=[13299, 1591592, 41808065, 514220740, 3950074407]; K13=[61425, 16463720, 770548025, 14838883752, 164418191847]
+
+== 2. GEMELOS: UNIVERSALIDAD EXTENDIDA n=8, s=2,3, p<=17 ==
+  det3 s=1: 41/41 iguales en 41 pares (p in [2, 3, 5, 7, 11, 13, 17], n in 2..8, p no divide n); masa=R_M(n) en 41/41
+  det4 s=1: 41/41 iguales en 41 pares (p in [2, 3, 5, 7, 11, 13, 17], n in 2..8, p no divide n); masa=R_M(n) en 41/41
+  det3 s=2: 11/11 iguales (incluye p=13,17 n=8)
+  det3 s=3: 11/11 iguales (incluye p=13,17 n=8)
+  det4 s=2: 11/11 iguales (incluye p=13,17 n=8)
+  det4 s=3: 11/11 iguales (incluye p=13,17 n=8)
+  det4 n=8 p=13 s=3 Z_J={0: 1376256, 3: 190009}
+  det4 n=8 p=13 s=1 Z_J={0: 1376256, 1: 190009} (masa=190009)
+  sin contraejemplos en la rejilla probada; universalidad sigue siendo conjetura acotada
+
+== 3. K_m: DP COMBINATORIO EXACTO; K11 p=2 n=3 d=12 Y K13 (m-1=12) ==
+  SNF(K11,p2)=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]; SNF(K13,p3)=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]; SNF(K13,p2)=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]
+  DP vs matroid_predict: 8/8 exactos
+  K9 p2 n3 d=10: Z_J={0: 393660, 1: 149958, 2: 240, 4: 2} masa=150200=R_9(3); especial={1: 16, 4: 2}; capas_intermedias={1: 149942, 2: 240}
+  K10 p3 n2 d=11: Z_J={0: 11264, 1: 5932, 2: 210, 3: 1} masa=6143=R_10(2); especial={1: 9, 3: 1}; capas_intermedias={1: 5923, 2: 210}
+  K11 p5 n2 d=12: Z_J={0: 24576, 1: 13298, 2: 1} masa=13299=R_11(2); especial={1: 10, 2: 1}; capas_intermedias={1: 13288}
+  K11 p2 n3 d=12: Z_J={0: 4251528, 1: 1590226, 2: 332, 3: 924, 4: 110} masa=1591592=R_11(3); especial={1: 20, 2: 2}; capas_intermedias={1: 1590206, 2: 330, 3: 924, 4: 110}
+  K13 p3 n2 d=14: Z_J={0: 114688, 1: 59708, 2: 1717} masa=61425=R_13(2); especial={1: 12, 2: 1}; capas_intermedias={1: 59696, 2: 1716}
+  K13 p2 n3 d=14: Z_J={0: 44641044, 1: 16457556, 2: 3588, 3: 2576} masa=16463720=R_13(3); especial={1: 24, 3: 2}; capas_intermedias={1: 16457532, 2: 3588, 3: 2574}
+  lectura: v_p(m-1) fija el maximo de la capa especial; las capas intermedias dependen de la geometria
+  K11 p2 tiene t^3:924 y t^4:110 intermedios (el especial solo llega a t^2); K13 p2 tope t^3 sin t^4
+
+== 4. JERARQUIA EXACTA: 11 ORBITAS, GEMELOS NUEVOS, MISMO R_M vs Z_J ==
+  clases por R_M completa: [[0, 10], [1, 3, 9], [2, 5, 7], [4, 6, 8]] (11 orbitas det=4, canon5 distintas)
+    clase A: orbitas=[0, 10] ones=[12, 20] R(2..6)=[105, 1172, 5405, 17264, 43989]
+    clase B: orbitas=[1, 3, 9] ones=[12, 14, 16] R(2..6)=[119, 1240, 5677, 17912, 45295]
+    clase C: orbitas=[2, 5, 7] ones=[14, 14, 16] R(2..6)=[122, 1244, 5680, 17904, 45258]
+    clase D: orbitas=[4, 6, 8] ones=[14, 14, 16] R(2..6)=[125, 1268, 5761, 18096, 45633]
+  dentro de cada clase R_M: Z_J identico en 13 pares (p,n) x 11 orbitas; diffs=[]
+  masa=sum_{e>0}Z_J=R_M(n) verificado en 11 orbitas x 13 pares
+  gemelos nuevos 4x4: geom (6, (0, 1, 2, 3), (1, 1, 2, 2)) vs (11, (2, 3, 3, 3), (2, 2, 3, 4))
+    R_M igual (n=1..360) y directo R(2..5)=[40, 288, 1032, 2680]; Z_J igual en 14 pares (incl n=8 p=13), s=2 igual=True
+    distribucion SNF por modo (n=3, primos 2,3) distinta: 3 vs 3 tipos
+  gemelos nuevos 5x5: geom (15, (1, 2, 4, 4, 4), (2, 3, 3, 3, 4)) vs (16, (2, 2, 3, 4, 5), (2, 2, 3, 4, 5))
+    R_M igual (n=1..360) y directo R(2..5)=[103, 1112, 5253, 16888]; Z_J igual en 14 pares (incl n=8 p=13), s=2 igual=True
+    distribucion SNF por modo (n=2, primos 2,3) distinta: 4 vs 4 tipos
+  busqueda aleatoria (semillas fijas) 4x4: muestras=100 sig_R=34 muestras_repetidas=66 pares=215 pares_geom_distinta=181 mismo_R_distinto_Z=0
+  busqueda aleatoria 5x5: muestras=100 sig_R=77 muestras_repetidas=23 pares=31 pares_geom_distinta=28 mismo_R_distinto_Z=0
+  respuesta empirica (d): en todo el universo probado R_M completa => Z_J; no se hallo contraejemplo.
+  Los estratos SNF por modo NO quedan determinados (gemelos nuevos con distinta distribucion).
+
+== 5. FUNCION GENERATRIZ RACIONAL Y PUENTE CON EL DEFECTO DE PROYECCION beta ==
+  G_M(t)=sum_{n>=1} R_M(n)t^n = N_M(t)/(1-t^L)^(deg+1) (L=4 deg=5 en det4; L=3 deg=4 en K4)
+  N_K4(t)={2: 47, 3: 322, 4: 1131, 5: 2653, 6: 4523, 7: 5877, 8: 5889, 9: 4569, 10: 2673, 11: 1135, 12: 305, 13: 39, 14: -4, 15: 1}
+  N_claseA(t) (primeros coefs)={2: 105, 3: 1172, 4: 5405, 5: 17264, 6: 43359, 7: 89484, 8: 157579, 9: 241184, 10: 324394, 11: 386984}
+  verificacion de la serie racional para n=1..60 en los 5 casos: OK
+  beta(soporte)=E-V+C del grafo bipartito soportes x coordenadas
+  mismo R_M, distinto beta: K4 beta=8 vs rep96 beta=5 (misma R_M/Z_J)
+  mismo beta, distinto R_M: orb0 y orb1 tienen beta=7, pero R_orb0(2..4)!=R_orb1(2..4): [105, 1172, 5405] vs [119, 1240, 5677]
+  => beta y R_M son invariantes transversos; el puente es conceptual (defectos distintos), no identidad
+  formalizacion R_M: G_M(t) racional y formula finita en SNF de submatrices A_{W,V} de soportes
+
+ALL_CHECKS_PASSED

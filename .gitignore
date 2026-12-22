@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+torsion-resonante-corte23-v1.0.0.tar.gz
+SHA256SUMS_PUBLICACION.txt
+receipt_zenodo.json

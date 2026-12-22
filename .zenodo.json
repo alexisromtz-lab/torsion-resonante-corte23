@@ -1,0 +1,40 @@
+{
+  "title": "Corte 23 — Torsión resonante: fórmula exacta de R_M(n), gemelos universales, DP de K_m y función generatriz racional",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Nota autocontenida y paquete reproducible del Corte 23 de la línea de torsión resonante.</p><p><strong>Fórmula exacta de <code>R_M(n)</code>:</strong> <code>R_M(n)=sum_{Z≠∅} sum_W g_Z(W)(-1)^|W| H_n(W,[d]\\Z)</code> con Möbius sobre rangos de submatrices de <code>A=[M|1]</code> y conteos por SNF; <code>R_M(n)</code> es cuasipolinomio de grado ≤ m con periodo divisor del lcm de los factores invariantes. Validada en 15 casos directos; el teorema de familia <code>K_m</code> da una fórmula cerrada validada en 14 casos.</p><p><strong>Gemelos universales:</strong> <code>K4/rep96</code> y <code>K5/SPARSE</code> iguales en 41/41 pares con s=1 (p ∈ {2,3,5,7,11,13,17}, n ∈ 2..8, p∤n) con masa = <code>R_M(n)</code> en 41/41, y 11/11 en s=2,3 (incluye n=8 con p=13,17).</p><p><strong>DP exacto de K_m:</strong> DP combinatorio por tipos (z,a,b) validado 8/8 contra <code>matroid_predict</code>; casos nuevos K11 p=2 n=3, K13 p=3 n=2 y K13 p=2 n=3 con masas exactas = <code>R_{K_m}(n)</code>.</p><p><strong>Jerarquía exacta y gemelos nuevos:</strong> 11 órbitas det=4 → 4 clases por <code>R_M</code> completa; <code>Z_J</code> idéntico dentro de clase en 13 pares; pares no isomorfos A4/B4 y A5/B5 con igual <code>R_M</code> y <code>Z_J</code> pero distinta distribución SNF por modo; 0 contraejemplos con mismo <code>R_M</code> y distinto <code>Z_J</code> en búsqueda aleatoria 4×4 y 5×5.</p><p><strong>Función generatriz y β:</strong> <code>G_M(t)=N_M(t)/(1-t^L)^{m+1}</code> verificada para n=1..60 en cinco casos, con numeradores <code>N_M(t)</code> en el recibo; <code>β_sop=E−V+C</code> es transverso a <code>R_M</code> (K4 β=8 vs rep96 β=5 con igual <code>R_M</code>; orb0/orb1 β=7 con distinta <code>R_M</code>).</p><p><strong>Conjetura abierta (no reclamada como teorema):</strong> la implicación <code>R_M</code> completa ⇒ <code>Z_J</code>, observada sin contraejemplos en el universo probado pero sin prueba general. La universalidad de gemelos es igualmente conjetura empírica acotada a la rejilla probada.</p><p>Licencia: código y tests bajo GPL-3.0-or-later; nota, recibo, numeradores <code>N_M(t)</code>, salidas y manifiestos bajo CC BY 4.0.</p>",
+  "language": "spa",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.0.0",
+  "publication_date": "2026-12-22",
+  "creators": [
+    {
+      "name": "Román Martínez, José Alexis",
+      "affiliation": "Platino Labs",
+      "orcid": "0009-0001-9116-075X"
+    }
+  ],
+  "keywords": [
+    "torsión resonante",
+    "Smith normal form",
+    "quasipolynomial",
+    "generating function",
+    "periodic rigidity",
+    "matroid minors",
+    "Fourier modes",
+    "exact arithmetic",
+    "K_m family",
+    "twins",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/alexisromtz-lab/torsion-resonante-corte23",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Paquete reproducible del Corte 23 con sellos SHA-256 (6 archivos originales + edición pública). Código y tests GPL-3.0-or-later; nota, recibo, numeradores N_M(t), salidas y manifiestos CC BY 4.0. Repositorio: https://github.com/alexisromtz-lab/torsion-resonante-corte23 (tag v1.0.0)."
+}
