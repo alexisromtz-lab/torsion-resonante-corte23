@@ -1,0 +1,14 @@
+Asunto: Nota breve: contraejemplo 6x6 a R_M ⇒ Z_J, celdas de Fourier y errata de levantamiento 2-ádico
+
+Estimado/a colega:
+
+Adjunto la nota corta «torsion_resonante v2.0.0 (Cortes 23–26)», autocontenida y con código verificable, sobre matrices 0–1, forma normal de Smith y perfiles de Fourier. Esta versión v2.0.0 expande el Corte 23 publicado (v1.0.0, DOI 10.5281/zenodo.25540905) a los Cortes 23–26 e incorpora una errata vinculante de Corte 25.
+Verificado: (a) el contraejemplo exacto (A,B) en 6x6 tiene la misma R_M para todo n pero distinto [t^2]Z_J en p=2, con (n−1)^2 frente a (n−1)^3 (4 frente a 8 en n=3); (b) el salto se explica por la celda de Fourier k_F=|W|−rank_Q(B_F|_W), con fórmula exacta [t^2]Z_J(M;2,n,1)=Σ_F c_F N_F(n); (c) el criterio de levantamiento correcto usa r∈ker(M mod 2): w·r≡1 para algún r bloquea en v_2=1, mientras que w·r≡0 para todo r (w en rowspace mod 2) abre v_2≥2; en M_69, w·r=2≡0 y SNF_p=[0,0,0,0,0,2], con 491 casos aleatorios y 0 excepciones. Una errata explícita retracta la formulación previa basada en b·w≡1 (Corte 25).
+Abierto: H_VALUACION (R_M + V_p ⇒ Z_J) sigue viva, sin falsador embebido; para el átomo local K_5/W_5 (det ±4, diferencia −(1,−2,1)) falta empotramiento global con igual R_M. También queda abierta la frontera 9x9 con det=8.
+El paquete incluye manifiesto SHA-256, verificador unificado en verde, nota LaTeX/PDF de 7 páginas y licencia dual (código GPL-3.0-or-later; textos/datos CC BY 4.0). Se publica como nueva versión con DOI de versión 10.5281/zenodo.25726539 bajo el DOI de concepto 10.5281/zenodo.25540904.
+El repositorio es https://github.com/alexisromtz-lab/torsion-resonante-corte23 y el DOI de versión es 10.5281/zenodo.25726539.
+
+Saludos cordiales,
+José Alexis Román Martínez
+ORCID: 0009-0001-9116-075X
+Platino Labs

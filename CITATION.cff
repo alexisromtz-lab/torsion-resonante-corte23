@@ -1,27 +1,14 @@
 cff-version: 1.2.0
-message: "Si usas este paquete, cita la release v1.0.0 y el DOI de Zenodo 10.5281/zenodo.25540905."
-title: "Corte 23 — Torsión resonante: fórmula exacta de R_M(n), gemelos universales, DP de K_m y función generatriz racional"
+message: "Si usas torsion_resonante v2.0.0, cita la versión con DOI 10.5281/zenodo.25726539 (DOI de concepto 10.5281/zenodo.25540904)."
+title: "torsion_resonante v2.0.0 — Cortes 23–26: contraejemplo a R_M ⇒ Z_J, celdas de Fourier y corrección del criterio de levantamiento 2-ádico"
 abstract: >-
-  Nota autocontenida y paquete reproducible del Corte 23 de la línea de
-  torsión resonante. (1) Fórmula exacta finita para R_M(n) en términos de la
-  matriz de soportes A=[M|1], con Möbius sobre rangos de submatrices y SNF;
-  R_M(n) es cuasipolinomio de grado <= m con periodo divisor del lcm de los
-  factores invariantes. Validada en 15 casos directos; teorema de familia K_m
-  con fórmula cerrada validada en 14 casos. (2) Universalidad extendida de
-  los gemelos K4/rep96 y K5/SPARSE: 41/41 pares iguales con s=1
-  (p in {2,3,5,7,11,13,17}, n in 2..8, p no divide n) y masa = R_M(n) en
-  41/41; 11/11 en s=2,3 incluyendo n=8 con p=13,17. (3) DP combinatorio exacto
-  para Z_J de K_m validado 8/8 contra matroid_predict; casos nuevos K11 p=2
-  n=3, K13 p=3 n=2 y K13 p=2 n=3 con masas exactas. (4) Jerarquía exacta: 11
-  órbitas det=4 -> 4 clases por R_M completa; Z_J idéntico dentro de clase en
-  13 pares; gemelos nuevos no isomorfos A4/B4 y A5/B5 con igual R_M y Z_J pero
-  distinta distribución SNF por modo; 0 contraejemplos en búsqueda aleatoria
-  4x4 y 5x5. (5) Función generatriz racional G_M(t)=N_M(t)/(1-t^L)^(m+1)
-  verificada n=1..60 en cinco casos, numeradores N_M(t) en el recibo, y
-  defecto de soporte beta_sop=E-V+C transverso a R_M. Conjetura abierta (no
-  reclamada como teorema): R_M completa implica Z_J. Licencia: código y tests
-  GPL-3.0-or-later; nota, recibo, numeradores N_M(t), salidas y manifiestos
-  CC BY 4.0.
+  Versión v2.0.0 de torsion_resonante. Expande el Corte 23 publicado (v1.0.0,
+  registro Zenodo 25540905, DOI 10.5281/zenodo.25540905) a los Cortes 23–26 e
+  incorpora la errata vinculante de Corte 25. Incluye el contraejemplo exacto
+  (A,B) en 6x6, el lema de celda de Fourier, la corrección del criterio de
+  levantamiento 2-ádico mediante el kernel derecho y el átomo local K5/W5.
+  Publicada con DOI de versión 10.5281/zenodo.25726539 (concepto
+  10.5281/zenodo.25540904; v1.0.0 10.5281/zenodo.25540905).
 authors:
   - family-names: "Román Martínez"
     given-names: "José Alexis"
@@ -36,13 +23,19 @@ keywords:
   - Smith normal form
   - quasipolynomial
   - generating function
-  - periodic rigidity
-  - matroid minors
   - Fourier modes
   - exact arithmetic
-  - K_m family
-  - twins
-  - reproducibility
-version: 1.0.0
-date-released: "2026-12-22"
-doi: "10.5281/zenodo.25540905"
+  - reproducible research
+version: 2.0.0
+date-released: "2026-12-28"
+doi: "10.5281/zenodo.25726539"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25726539"
+    description: "DOI de versión v2.0.0 (Cortes 23–26)"
+  - type: doi
+    value: "10.5281/zenodo.25540904"
+    description: "DOI de concepto (todas las versiones)"
+  - type: doi
+    value: "10.5281/zenodo.25540905"
+    description: "DOI de versión v1.0.0 (Corte 23)"

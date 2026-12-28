@@ -1,95 +1,112 @@
-# Torsión resonante — Corte 23 · v1.0.0
+# torsion_resonante v2.0.0 — Cortes 23–26
 
-Nota autocontenida y paquete reproducible del **Corte 23** de la línea de
-torsión resonante: fórmula exacta de \(R_M(n)\), universalidad extendida de
-gemelos, DP exacto de \(K_m\), jerarquía por \(R_M\) con gemelos nuevos,
-función generatriz racional y puente con el defecto \(\beta\).
+**Fecha:** 2026-12-28  
+**Autor:** José Alexis Román Martínez · ORCID [0009-0001-9116-075X](https://orcid.org/0009-0001-9116-075X) · Platino Labs  
+**Estado:** versión v2.0.0 publicada en Zenodo (registro `25726539`, DOI `10.5281/zenodo.25726539`) y en GitHub (tag/release `v2.0.0`) como nueva versión de `torsion-resonante` Corte 23 (v1.0.0, registro Zenodo `25540905`) bajo el concepto `10.5281/zenodo.25540904`.  
+**Repositorio:** [alexisromtz-lab/torsion-resonante-corte23](https://github.com/alexisromtz-lab/torsion-resonante-corte23) (repo existente de Corte 23, tag `v1.0.0`; no se crea uno nuevo).  
+**DOI de versión v2.0.0:** [10.5281/zenodo.25726539](https://doi.org/10.5281/zenodo.25726539). **DOI de concepto:** [10.5281/zenodo.25540904](https://doi.org/10.5281/zenodo.25540904). Esta versión v2.0.0 no reutiliza el DOI de versión `10.5281/zenodo.25540905` (v1.0.0, Corte 23).  
+**Licencia dual:** código bajo **GPL-3.0-or-later** (`LICENSE-CODE`); textos, notas, LaTeX/PDF, datos y borradores bajo **CC BY 4.0** (`LICENSE-TEXTS`). Véase `LICENSE`.
 
-**Autor:** José Alexis Román Martínez (Alexis Román) ·
-**ORCID:** [0009-0001-9116-075X](https://orcid.org/0009-0001-9116-075X) ·
-**Afiliación:** Platino Labs  
-**Licencia:** código y tests GPL-3.0-or-later; nota, recibo, numeradores
-\(N_M(t)\), salidas y manifiestos CC BY 4.0 (ver `LICENSES.md`).  
-**Repositorio:** <https://github.com/alexisromtz-lab/torsion-resonante-corte23>  
-**DOI Zenodo (v1.0.0):** [10.5281/zenodo.25540905](https://doi.org/10.5281/zenodo.25540905) · **DOI de concepto:** [10.5281/zenodo.25540904](https://doi.org/10.5281/zenodo.25540904) · **Registro:** <https://zenodo.org/records/25540905>
+**Título técnico:** *Contraejemplo a \(R_M\Rightarrow Z_J\) en \(m=6\), celdas de Fourier y corrección del criterio de levantamiento 2-ádico.*
 
-## Resultados publicados
+---
 
-| frente | resultado | verificación |
-|---|---|---|
-| **Fórmula exacta de \(R_M(n)\)** | \(R_M(n)=\sum_{Z}\sum_W g_Z(W)(-1)^{|W|}H_n(W,[d]\setminus Z)\) por Möbius y SNF de submatrices de \(A=[M\mid\mathbf 1]\); cuasipolinomio de grado \(\le m\) y periodo divisor del lcm de invariantes. | 15/15 casos directos; cuasipolinomios verificados \(n=1..360\). |
-| **Teorema de familia \(K_m\)** | fórmula cerrada para \(R_{K_m}(n)\) con correcciones \(\gcd(k-1,n)\). | 14/14 casos directos (\(m\le9,n\le4\)). |
-| **Gemelos universales** | `K4/rep96` y `K5/SPARSE`: igualdad de \(Z_J\) y masa \(=R_M(n)\). | **41/41** con \(s=1\) (\(p\le17,n\le8,p\nmid n\)); **11/11** con \(s=2,3\) (incluye \(n=8,p=13,17\)). |
-| **DP combinatorio de \(K_m\)** | DP exacto por tipos \((z,a,b)\) validado contra `matroid_predict`. | 8/8; cierres `K11 p=2,n=3`, `K13 p=3,n=2`, `K13 p=2,n=3` con masa exacta \(=R_{K_m}(n)\). |
-| **Jerarquía exacta** | 11 órbitas `det=4` → 4 clases por \(R_M\) completa; \(Z_J\) idéntico dentro de clase en 13 pares; gemelos nuevos no isomorfos `A4/B4` y `A5/B5`. | 13 pares × 11 órbitas; 14 pares gemelos; 0 contraejemplos en búsqueda aleatoria \(4\times4\) y \(5\times5\). |
-| **Función generatriz y \(\beta\)** | \(G_M(t)=N_M(t)/(1-t^L)^{m+1}\); numeradores \(N_M(t)\) en el recibo; \(\beta_{\mathrm{sop}}=E-V+C\) transverso a \(R_M\). | Serie racional verificada \(n=1..60\) en 5 casos; `K4` \(\beta=8\) vs `rep96` \(\beta=5\); `orb0`/`orb1` \(\beta=7\) con distinta \(R_M\). |
+## Relación con v1.0.0 (Corte 23)
 
-## Conjetura abierta (no reclamada como teorema)
+Esta versión **v2.0.0** expande el Corte 23 publicado como `torsion-resonante` v1.0.0 (registro Zenodo `25540905`, DOI de versión `10.5281/zenodo.25540905`) a los **Cortes 23–26** e incorpora la **errata vinculante de Corte 25** (bloque siguiente y `ERRATA.md`), además de Corte 24 y Corte 26. Se publica como nueva versión bajo el mismo concepto `10.5281/zenodo.25540904`; no reutiliza el DOI de versión `25540905`.
 
-**La implicación \(R_M\text{ completa}\Rightarrow Z_J\)** se observa sin
-contraejemplos en todo el universo probado (búsqueda aleatoria \(4\times4\) y
-\(5\times5\), 11 órbitas y gemelos), pero **no tiene prueba general**. La
-universalidad de los gemelos es también conjetura empírica acotada a la
-rejilla probada. Los estratos SNF por modo no quedan determinados por
-\(R_M\) (los gemelos nuevos tienen distribuciones SNF distintas con igual
-\(R_M\) y \(Z_J\)).
+---
 
-## Contenido
+## ERRATA — retractación explícita de Corte 25
+
+Queda **retractada** la afirmación de la nota exploratoria de Corte 25 según la cual, para el testigo \(M_{69}\), se tenía \(b\cdot w\equiv 1\pmod 2\) y que ello abría la capa \(4\)-primaria (véase `cortes/corte25_autopsia/NOTA_EXPLORATORIA_CORTE25.md`). El cálculo directo da \(b\cdot w\equiv 0\pmod 2\) para el testigo \(M_{69}\) citado; además el vector relevante en la obstrucción es el **kernel derecho** de \(M\bmod 2\), no el kernel izquierdo \(b\).
+
+**Criterio correcto** (para \(M\in M_d(\mathbb Z)\), \(\operatorname{rank}_{\mathbb Q}M=d\); sea \(\tilde b\) un levantado de \(b\in\ker(M^T\bmod 2)\) y \(w_b=\tilde b^TM/2\bmod 2\)):
+
+- Si **existe** \(r\in\ker(M\bmod 2)\) con \(w_b\cdot r\equiv 1\pmod 2\), el levantamiento de \(b\) a \(\mathbb Z/4\) está bloqueado: la capa correspondiente se queda en \(v_2=1\).
+- Si \(w_b\cdot r\equiv 0\pmod 2\) **para todo** \(r\in\ker(M\bmod 2)\) —equivalente a \(w_b\in\operatorname{rowspace}_{\mathbb F_2}(M)\)— el levantamiento a \(\mathbb Z/4\) existe y la capa \(2\)-ádica alcanza \(v_2\ge2\).
+
+Cuando \(\dim_{\mathbb F_2}\ker(M\bmod 2)=1\), con único \(r\ne0\): \(w\cdot r\equiv 1\pmod 2\iff v_2=1\), y \(w\cdot r\equiv 0\pmod 2\iff v_2\ge2\). Para nulidad \(>1\) vale la formulación con cuantificadores \(\exists r/\forall r\) anterior; el mapa de Bockstein \(b\mapsto(r\mapsto w_b\cdot r)\) codifica todos los factores invariantes a la vez. La errata completa, con prueba y tabla de control (491 casos, 0 excepciones), está en `ERRATA.md`.
+
+---
+
+## Resultados afirmados como verificados
+
+1. **Contraejemplo exacto \((A,B)\) en \(6\times6\)** (Corte 24): \(R_M(A)(n)=R_M(B)(n)\) para todo \(n\), pero \([t^2]Z_J(A)= (n-1)^2\) y \([t^2]Z_J(B)= (n-1)^3\) en \(p=2,s=1\) (en \(n=3\): \(4\) frente a \(8\)). Por tanto \(R_M\) no determina \(Z_J\).
+2. **Lema de celda de Fourier** (Corte 26): para una familia de modos \(F=(Z,A)\), con \(W=[d]\setminus Z\), \(I=[m]\setminus A\) y \(B_F\) las filas inactivas restringidas a \(W\), el conteo exacto \(N_F(n)\) es una suma de inclusión-exclusión explícita de grado
+   \[
+   k_F=|W|-\operatorname{rank}_{\mathbb Q}(B_F|_W)
+   \]
+   (igualdad en las familias realizadas y medidas). Además
+   \[
+   [t^2]Z_J(M;2,n,1)=\sum_F c_F N_F(n),\qquad c_F=\#\{\text{factores invariantes de }M_F\text{ con }v_2=1\},
+   \]
+   lo que unifica \((n-1)^2\) en \(A\) y \((n-1)^3\) en \(B\).
+3. **Corrección del criterio de levantamiento** mediante \(r\in\ker(M\bmod 2)\) (Corte 26): \(M_{69}\) tiene \(w\cdot r=2\equiv0\pmod 2\) y \(\operatorname{SNF}_p=[0,0,0,0,0,2]\); muestra aleatoria de 491 casos con nulidad \(\mathbb F_2=1\) y 0 excepciones (79+140+249 bloqueados en \(v_2=1\); 2+21 abren \(v_2\ge2\)).
+4. **Átomo local \(K_5\) frente a \(W_5\)** (Corte 26): ambas \(5\times5\) con \(\det=\pm4\), pero \(\operatorname{SNF}_p(K_5)=[0,0,0,0,2]\) y \(\operatorname{SNF}_p(W_5)=[0,0,0,1,1]\), con diferencia en \(\{t^1,t^2,t^3\}\) igual a \(-(1,-2,1)\). El átomo de falsación existe localmente; falta el empotramiento global con igual \(R_M\).
+
+## Estado abierto / retractado
+
+- **Retractado:** \(b\cdot w\equiv 1\pmod2\) y la dirección opuesta del criterio de levantamiento de Corte 25 (corregido arriba; ver `ERRATA.md`).
+- **Abierto:** falsar o probar `H_VALUACION` con \(R_M+V_p\) iguales y \(Z_J\) distinto. La obstrucción actual es de empotramiento global en \(R_M\); no se encontró falsador en los sondeos constructivos de Corte 26.
+- **Abierto:** la frontera \(9\times9\), \(\det=8\) (Corte 24).
+
+---
+
+## Contenido del paquete
 
 ```
-NOTA_CORTE23_AUTOCONTENIDA.md   nota/paper autocontenida del Corte 23 (CC BY 4.0)
-corte23/                        archivos sellados del Corte 23
-  torsion_resonante_corte23.py        script reproducible (GPL-3.0-or-later)
-  test_torsion_resonante_corte23.py   tests unittest (GPL-3.0-or-later)
-  salida_corte23.txt                  salida ALL_CHECKS_PASSED
-  recibo_corte23.json                 recibo + numeradores N_M(t)
-  NOTA_TORSION_RIGIDEZ_Y_APLICACIONES.md  nota acumulada (sección 33)
-  ORIGEN_CORTE23.txt                  origen y veredictos
-  MANIFEST.sha256                     sello original de estos seis archivos
-LICENSE                         GPLv3 (texto completo, código)
-LICENSE-CC-BY-4.0.txt           CC BY 4.0 (texto legal, nota/datos)
-LICENSES.md                     reparto exacto por archivo
-CITATION.cff                    metadatos de cita
-.zenodo.json                    metadatos de depósito Zenodo
-zenodo.md                       borrador y campos del registro Zenodo
-RELEASE_NOTES_v1.0.0.md         notas de la etiqueta v1.0.0
-verificar_paquete.py            verificador de sellos, tests y recibo
-depositar_zenodo.py             despacho de depósito (ensayo por defecto)
-docs/PROVENANCE.md              procedencia y edición pública
-docs/ACTA_PRIORIDAD_20261222.md acta de autoría y prioridad
-MANIFEST.sha256                 sello de la edición pública
+torsion_resonante_v2.0.0/
+├── README.md
+├── ERRATA.md
+├── CITATION.cff
+├── .zenodo.json
+├── LICENSE
+├── LICENSE-CODE
+├── LICENSE-TEXTS
+├── MANIFEST.sha256
+├── ORIGEN_PAQUETE_V2.0.0.txt
+├── verificar_paquete.py
+├── cortes/
+│   ├── corte23/            # teorema de R_M, librería base
+│   ├── corte24/            # contraejemplo (A,B), DP de Z_J, gemelos, frontera 9x9
+│   ├── corte25_autopsia/   # nota exploratoria (contiene la errata retractada)
+│   └── corte26/            # lema de celda, corrección kernel derecho, átomo W5/K5
+├── nota/
+│   ├── torsion_resonante_cortes23-26.tex
+│   └── torsion_resonante_cortes23-26.pdf
+└── correspondencia/
+    └── borrador_correo_tecnico.txt
 ```
 
-## Verificación rápida
+El antiguo `archivo-frio/paquete_cortes_23_24_25.tar.gz` queda **superado y no debe publicarse** por arrastrar la afirmación retractada de Corte 25. La copia `cortes/corte25_autopsia/` se conserva como registro histórico; la lectura vigente es la de este README y `ERRATA.md`.
 
-Requisitos: Python 3.12+, `shasum`. Sin dependencias externas.
+## Verificación
 
-```bash
+```sh
+cd torsion_resonante_v2.0.0
 python3.12 -B verificar_paquete.py
-```
-
-Comprueba los dos manifiestos, ejecuta los 7 tests unittest y valida los
-valores clave del recibo; debe terminar en `PAQUETE_OK`.
-
-Reproducción completa del Corte 23 (opcional; ~39 s):
-
-```bash
-cd corte23
+# esperado: PAQUETE_OK
 shasum -a 256 -c MANIFEST.sha256
-PYTHONDONTWRITEBYTECODE=1 python3.12 -B torsion_resonante_corte23.py
-PYTHONDONTWRITEBYTECODE=1 python3.12 -B -m unittest -v test_torsion_resonante_corte23.py
 ```
 
-Esperado: `ALL_CHECKS_PASSED` y `Ran 7 tests ... OK`.
+Reproducción de Corte 26 incluida:
 
-## Cita
+```sh
+cd cortes/corte26
+python3.12 -B torsion_resonante_corte26.py
+python3.12 -B -m unittest test_torsion_resonante_corte26.py -v
+```
 
-Ver `CITATION.cff`. Si se usa este paquete, citar la release `v1.0.0` del
-repositorio y el DOI de Zenodo `10.5281/zenodo.25540905`
-(<https://doi.org/10.5281/zenodo.25540905>; concepto `10.5281/zenodo.25540904`).
+Corte 23 y Corte 24 conservan sus propios manifiestos, pruebas y recibos dentro de `cortes/corte23/` y `cortes/corte24/`.
 
-## Procedencia y edición pública
+## Citación
 
-La edición pública conserva byte a byte los seis archivos sellados del Corte
-23 y añade la nota autocontenida, licencias, cita, metadatos y verificadores.
-El detalle y los hashes originales están en `docs/PROVENANCE.md`.
+```
+torsion_resonante v2.0.0 — Cortes 23–26: contraejemplo a R_M ⇒ Z_J,
+celdas de Fourier y corrección del criterio de levantamiento 2-ádico.
+José Alexis Román Martínez. ORCID: 0009-0001-9116-075X.
+DOI de versión: 10.5281/zenodo.25726539.
+DOI de concepto: 10.5281/zenodo.25540904.
+Licencia dual GPL-3.0-or-later / CC BY 4.0.
+```

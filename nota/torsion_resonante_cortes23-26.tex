@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=1pt,topsep=2pt}
+\newtheorem{theorem}{Teorema}
+\newtheorem{lemma}{Lema}
+\newtheorem{proposition}{Proposición}
+\newtheorem{remark}{Observación}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\SNF}{\operatorname{SNF}}
+\newcommand{\rowspace}{\operatorname{rowspace}}
+\newcommand{\Ftwo}{\mathbb F_2}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\parskip}{2pt}
+\title{\textbf{torsion\_resonante v2.0.0}\\[2mm]
+\large Cortes 23--26: contraejemplo a $R_M\Rightarrow Z_J$ en $6\times6$,\\
+celdas de Fourier y corrección del criterio de levantamiento $2$-ádico}
+\author{José Alexis Román Martínez\\[1mm]
+\small ORCID: \href{https://orcid.org/0009-0001-9116-075X}{0009-0001-9116-075X} · Platino Labs}
+\date{28 de diciembre de 2026\\[1mm]
+\small DOI de concepto: \href{https://doi.org/10.5281/zenodo.25540904}{10.5281/zenodo.25540904}. Nueva versión v2.0.0 de Corte 23 (v1.0.0, DOI 10.5281/zenodo.25540905). Licencia dual: código GPL-3.0-or-later; textos/datos CC BY 4.0.}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\fbox{\parbox{0.94\linewidth}{%
+\textbf{ERRATA vinculante (sustituye a Corte 25).}
+Queda retractada la afirmación de la nota exploratoria de Corte 25 según la cual
+$b\cdot w\equiv 1\pmod 2$ abre la capa $4$-primaria. Para el testigo $M_{69}$ citado,
+$b\cdot w=2\equiv 0\pmod 2$. El criterio correcto usa el \emph{kernel derecho}
+$r\in\ker(M\bmod 2)$: si $\exists r$ con $w\cdot r\equiv 1\pmod2$, el levantamiento se
+bloquea y la capa queda en $v_2=1$; si $w\cdot r\equiv0\pmod2$ para \emph{todo}
+$r\in\ker(M\bmod2)$ (equivalente a $w\in\rowspace_{\Ftwo}(M)$), el levantamiento a
+$\Z/4$ existe y la capa alcanza $v_2\ge2$. Para nulidad $\Ftwo$ igual a $1$,
+$v_2\ge2\iff w\cdot r\equiv0\pmod2$. Detalles y tabla de control en
+\texttt{ERRATA.md} y en la Sección~\ref{sec:bockstein}.}}
+\end{center}
+
+\begin{abstract}
+\noindent
+Para matrices $0$--$1$ de tamaño $m$ se estudian dos familias de invariantes:
+el perfil de rangos de Fourier $R_M(n)$ y la función generatriz $Z_J(M;p,n,s)(t)$
+de los factores invariantes de Smith de las submatrices activas. Se presenta un
+contraejemplo exacto $(A,B)$ en $6\times6$ con $R_M(A)=R_M(B)$ para todo $n$ pero
+$[t^2]Z_J$ distinto en $p=2,s=1$: $(n-1)^2$ frente a $(n-1)^3$ ($4$ frente a $8$
+en $n=3$). El salto se explica con un lema exacto de celda de Fourier: el número de
+modos de una familia $F=(Z,A)$ tiene grado $k_F=|W|-\rank_{\Q}(B_F|_W)$, y
+$[t^2]Z_J(M;2,n,1)=\sum_F c_FN_F(n)$. Se corrige además el criterio de levantamiento
+$2$-ádico: el vector relevante es $r\in\ker(M\bmod2)$ y la dirección es opuesta a la
+afirmada en la nota exploratoria de Corte 25; el criterio corregido se valida en
+$491$ casos aleatorios con $0$ excepciones. Se documenta el átomo local $K_5/W_5$
+($\det=\pm4$, diferencia $-(1,-2,1)$) y el estado abierto de la conjetura
+\texttt{H\_VALUACION}.
+\end{abstract}
+
+\section{Introducción y resultados}
+
+El punto de partida es una matriz $M\in\{0,1\}^{m\times m}$. Con $d=m+1$, se le asocian
+los soportes
+\[
+S_j(M)=\{c\in\{0,\dots,m-1\}: M_{jc}=1\}\cup\{m\}\subseteq [d].
+\]
+Para $n\ge2$ y $q\in(\Z/n\Z)^d$ se definen el conjunto de coordenadas nulas
+$Z(q)=\{c:q_c=0\}$ y el conjunto de filas activas
+\[
+A(q)=\Big\{j\in[m]: \sum_{c\in S_j(M)}q_c\not\equiv 0\pmod n\Big\}.
+\]
+La matriz activa $M_q$ es la submatriz de $M$ con filas $A(q)$ y columnas $Z(q)$.
+Dos invariantes naturales son:
+\[
+R_M(n)=\sum_{q\in(\Z/n\Z)^d}\rank_{\Q}(M_q),\qquad
+Z_J(M;p,n,s)(t)=\sum_{q\in(\Z/n\Z)^d}\ \sum_{d_i\ne0\ \text{inv.\ de }M_q} t^{\,s+v_p(d_i)},
+\]
+donde $d_i$ recorren los factores invariantes no nulos de la forma normal de Smith
+de $M_q$ y $v_p$ es la valoración $p$-ádica. En este lenguaje, la pregunta directriz
+de las notas previas es si $R_M$ determina $Z_J$.
+
+Los resultados verificados que se recogen en esta nota son:
+
+\begin{enumerate}
+\item \textbf{Refutación de $R_M\Rightarrow Z_J$ desde $m=6$.} Existen $A,B\in\{0,1\}^{6\times6}$
+con $R_M(A)(n)=R_M(B)(n)$ para todo $n$, y sin embargo
+$[t^2]Z_J(A;2,n,1)=(n-1)^2$ mientras que $[t^2]Z_J(B;2,n,1)=(n-1)^3$
+(en $n=3$: $4$ frente a $8$).
+\item \textbf{Lema de celda de Fourier.} Para una familia $F=(Z,A)$ de modos, con
+$W=[d]\setminus Z$, $I=[m]\setminus A$ y $B_F$ la matriz de filas $I$ restringidas a
+$W$, el conteo exacto $N_F(n)$ tiene grado
+\[
+k_F=|W|-\rank_{\Q}(B_F|_W),
+\]
+y se obtiene una fórmula exacta por inclusión-exclusión. Además
+\[
+[t^2]Z_J(M;2,n,1)=\sum_{F=(Z,A)}c_F\,N_F(n),
+\qquad c_F=\#\{\text{factores invariantes de }M_F\text{ con }v_2=1\}.
+\]
+Esta única fórmula produce $(n-1)^2$ en $A$ y $(n-1)^3$ en $B$.
+\item \textbf{Corrección del criterio de levantamiento $2$-ádico.} Para
+$M\in M_d(\Z)$ de rango pleno sobre $\Q$, y $b\in\ker(M^T\bmod2)$ con levantado
+$\tilde b$ y $w=\tilde b^TM/2\bmod2$, el levantamiento a $\Z/4$ está bloqueado si
+$\exists r\in\ker(M\bmod2)$ con $w\cdot r\equiv1\pmod2$ (entonces $v_2=1$), y está
+permitido si $w\cdot r\equiv0\pmod2$ para todo $r\in\ker(M\bmod2)$ (entonces
+$v_2\ge2$). El criterio corregido se contrasta con $491$ casos aleatorios sin
+excepciones.
+\item \textbf{Átomo local de falsación.} En $5\times5$, las matrices $K_5$ y $W_5$
+tienen ambas $\det=\pm4$ pero $\SNF_p(K_5)=[0,0,0,0,2]$ y
+$\SNF_p(W_5)=[0,0,0,1,1]$; su diferencia de exponentes en $\{t^1,t^2,t^3\}$ es
+$-(1,-2,1)$.
+\end{enumerate}
+
+El estado abierto se resume al final: la conjetura \texttt{H\_VALUACION}
+($R_M$ y $V_p$ iguales implican $Z_J$ igual) no queda falsada por los caminos
+constructivos ensayados, y la frontera $9\times9$ con $\det=8$ permanece abierta.
+La Sección~\ref{sec:bockstein} contiene la errata que retracta la formulación
+incorrecta de Corte 25.
+
+\section{Contraejemplo en \texorpdfstring{$6\times6$}{6x6}}
+
+\begin{proposition}[Corte 24]
+Sean
+\[
+A=\begin{pmatrix}
+0&0&1&1&0&1\\
+1&0&1&1&0&1\\
+0&1&0&1&0&0\\
+0&1&0&0&1&0\\
+1&0&0&1&1&1\\
+1&0&0&0&1&0
+\end{pmatrix},
+\qquad
+B=\begin{pmatrix}
+1&0&1&0&1&1\\
+0&1&0&1&1&0\\
+0&1&0&1&1&1\\
+0&0&1&0&1&0\\
+1&0&1&0&0&0\\
+1&1&0&0&0&0
+\end{pmatrix}.
+\]
+Entonces $R_A(n)=R_B(n)$ para todo $n\ge1$ (igualdad de polinomios
+cuasi-polinomios, verificada simbólicamente en Corte 24), mientras que, para
+$p=2$ y $s=1$,
+\[
+[t^2]Z_J(A;2,n,1)=(n-1)^2,\qquad
+[t^2]Z_J(B;2,n,1)=(n-1)^3.
+\]
+En particular, en $n=3$, $[t^2]Z_J(A)=4$ y $[t^2]Z_J(B)=8$.
+\end{proposition}
+
+\begin{proof}[Comentario sobre la verificación]
+La igualdad de $R_M$ se obtiene de la fórmula de Corte 23 para $R_M$ como suma sobre
+subconjuntos de filas y columnas, y se comprueba para todo $n$ mediante el cálculo
+simbólico de las partes cuasi-polinomiales (script de Corte 24, recibo
+\texttt{recibo\_corte24.json}). Las componentes $2$-primarias de $Z_J$ se obtienen
+enumerando modos para $n=3,5,7$ y coincidiendo con las fórmulas cerradas
+$(n-1)^2$ y $(n-1)^3$; la Sección~\ref{sec:cell} da la deducción estructural.
+\end{proof}
+
+La diferencia no es un accidente de una sola matriz: los perfiles completos en
+$n=3,p=2$ son
+\[
+Z_J(A)=\{0:10206,\ 1:4384,\ 2:4\},\qquad
+Z_J(B)=\{0:10206,\ 1:4380,\ 2:8\},
+\]
+de modo que la masa $M_0=\sum_{e>0}c_e$ coincide ($4388$ en ambos) y solo cambia
+la distribución entre $t^1$ y $t^2$. Esto motiva el lema de la sección siguiente.
+
+\section{Lema de celda de Fourier}\label{sec:cell}
+
+\begin{lemma}[Conteo exacto y grado]\label{lem:cell}
+Sea $M\in\{0,1\}^{m\times m}$, $d=m+1$. Para un par $F=(Z,A)$ con $Z\subseteq[d]$,
+$A\subseteq[m]$, sea
+\[
+N_F(n)=\#\{q\in(\Z/n\Z)^d: Z(q)=Z,\ A(q)=A\}.
+\]
+Sea $W=[d]\setminus Z$, $I=[m]\setminus A$, y sea $B_F$ la matriz cuyas filas son las
+restricciones a $W$ de las filas $j\in I$ de $M$ (con la columna $m$ de
+unos añadida según $S_j(M)$). Entonces:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Fórmula exacta.}
+\[
+N_F(n)=\sum_{U\subseteq W}(-1)^{|U|}\sum_{T\subseteq A}(-1)^{|T|}
+n^{\,|W\setminus U|-r(C_{T,U})}
+\prod_{s\in\SNF^*(C_{T,U})}\gcd(s,n),
+\]
+donde $C_{T,U}$ es la restricción a $W\setminus U$ de las filas $I\cup T$,
+$r(C_{T,U})=\rank_{\Q}(C_{T,U})$ y $\SNF^*(C)$ es el conjunto de factores
+invariantes no nulos de $C$.
+\item \textbf{Grado.} En cada clase de residuo módulo el período de $N_F(n)$ se tiene
+\[
+\deg N_F\le k_F:=|W|-\rank_{\Q}(B_F).
+\]
+El término de grado máximo procede de $U=T=\varnothing$:
+$n^{k_F}\prod_{s\in\SNF^*(B_F)}\gcd(s,n)$. En todas las familias realizadas y
+medidas en los Cortes 24--26 se tiene igualdad $\deg N_F=k_F$.
+\item \textbf{Coeficiente $t^2$.} Sea $M_F$ la submatriz activa de filas $A$ y
+columnas $Z$. Entonces
+\[
+[t^2]Z_J(M;2,n,1)=\sum_{F=(Z,A)}c_F\,N_F(n),
+\qquad c_F=\#\{\text{factores invariantes de }M_F\text{ con }v_2=1\}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Para (a), se aplica inclusión-exclusión sobre el conjunto $U\subseteq W$ de
+coordenadas que se fuerzan a cero (para imponer $q_c\ne0$ en $W$) y sobre el
+conjunto $T\subseteq A$ de filas activas que se fuerzan a cero. El número de
+soluciones de $Cy\equiv0\pmod n$ en $r$ variables es
+$n^{r-\rank C}\prod\gcd(s_i(C),n)$ por la forma normal de Smith.
+Para (b), en cada término quitar $|U|$ columnas reduce el rango como mucho $|U|$,
+y añadir filas $T$ no reduce el rango; por tanto
+$|W\setminus U|-r(C_{T,U})\le |W|-r(B_F)=k_F$, con igualdad únicamente en
+$U=T=\varnothing$.
+Para (c), cada modo de la familia $F$ aporta a $Z_J$ tantos factores $t^{1+v}$
+como factores invariantes de $M_F$ tengan valoración $v$; sumando sobre los
+$N_F(n)$ modos se obtiene el coeficiente indicado.
+\end{proof}
+
+\subsection*{Aplicación a \texorpdfstring{$A$}{A} y \texorpdfstring{$B$}{B}}
+
+Para $A$ (Corte 24) las familias con factor $2$ en la submatriz activa son dos,
+con $Z=(1,2,3,4)$ y $|W|=3$:
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+filas activas $A$ & $\SNF_p$ activa & $k_F$ & $N_F(2,3,4,5,7)$ & fórmula \\
+\midrule
+$(0,1,2,3,4)$ & $(1,)$ & 2 & $0,2,6,12,30$ & $(n-1)(n-2)$ \\
+$(1,2,3,4)$   & $(1,)$ & 1 & $1,2,3,4,6$  & $(n-1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+La suma es $(n-1)(n-2)+(n-1)=(n-1)^2=[t^2]Z_J(A)$.
+
+Para $B$, las tres familias tienen $Z=(0,1,4)$ y $|W|=4$:
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+filas activas $A$ & $\SNF_p$ activa & $k_F$ & $N_F(2,3,4,5,7)$ & fórmula \\
+\midrule
+$(0,1,2,5)$ & $(1,)$ & 3 & $0,2,12,36,150$ & $(n-1)(n-2)^2$ \\
+$(0,1,5)$   & $(1,)$ & 2 & $0,2,6,12,30$  & $(n-1)(n-2)$ \\
+$(0,2,5)$   & $(1,)$ & 2 & $1,4,9,16,36$  & $(n-1)^2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+La suma es $(n-1)(n-2)^2+(n-1)(n-2)+(n-1)^2=(n-1)^3=[t^2]Z_J(B)$.
+Así, el salto de grado $2$ a grado $3$ está contenido exactamente en la fórmula
+$k_F=|W|-\rank_{\Q}(B_F|_W)$, y no en el grafo no etiquetado del triángulo.
+
+Para el testigo $M_{69}$ de Corte 26 ($\det=4$, $\SNF_p=[0,0,0,0,0,2]$),
+las familias que aportan $t^3$ son
+\[
+Z=(0,1,2,3,4,5),\ k=1,\ N_F(n)=n-1;\qquad
+Z=(0,1,2,3,5),\ k=2,\ N_F(n)=(n-1)(n-2).
+\]
+En $n=3$ dan $2+2=4$ modos con exponente $3$, de acuerdo con la enumeración directa.
+
+\section{Corrección del criterio de levantamiento $2$-ádico}\label{sec:bockstein}
+
+\subsection{Proposición correcta}
+
+\begin{proposition}\label{prop:lift}
+Sea $M\in M_d(\Z)$ con $\rank_{\Q}M=d$. Sea
+$b\in\ker(M^T\bmod2)\setminus\{0\}$, elija un levantado $\tilde b\in\Z^d$ y defina
+$w=\tilde b^TM/2\in\Z^d$ (modulo el espacio de filas de $M\bmod2$). Sea
+$r\in\ker(M\bmod2)$. Entonces el levantamiento de $b$ a un vector nulo izquierdo
+módulo $4$ existe si y solo si
+\[
+w\cdot r\equiv0\pmod2\quad\text{para todo }r\in\ker(M\bmod2),
+\]
+equivalente a $w\in\rowspace_{\Ftwo}(M)$. Si existe algún $r$ con
+$w\cdot r\equiv1\pmod2$, el levantamiento está bloqueado y el factor invariante
+correspondiente tiene $v_2=1$. Si el levantamiento existe, la capa $2$-ádica alcanza
+$v_2\ge2$.
+\end{proposition}
+
+\begin{proof}
+Un levantado $y=\tilde b+2z$ satisface $y^TM\equiv0\pmod4$ si y solo si
+\[
+2w+2z^TM\equiv0\pmod4
+\quad\Longleftrightarrow\quad
+w+z^TM\equiv0\pmod2.
+\]
+Existe $z$ si y solo si $w$ pertenece al espacio de filas de $M\bmod2$. Ese espacio
+es el ortogonal de $\ker(M\bmod2)$ para el producto escalar estándar sobre $\Ftwo$,
+de modo que la condición es $w\cdot r=0$ para todo $r\in\ker(M\bmod2)$. Por la forma
+normal de Smith, la existencia de un levantado a $\Z/4$ equivale a $v_2\ge2$.
+\end{proof}
+
+\begin{remark}[Nulidad mayor que 1]
+Cuando $\dim_{\Ftwo}\ker(M\bmod2)>1$, el mapa de Bockstein
+\[
+\beta_M:\ker(M^T\bmod2)\to\bigl(\ker(M\bmod2)\bigr)^*,
+\qquad \beta_M(b)(r)=w_b\cdot r,
+\]
+codifica todos los factores invariantes a la vez:
+$\dim\ker\beta_M=\#\{i:v_2(d_i)\ge2\}$ y
+$\dim\operatorname{im}\beta_M=\#\{i:v_2(d_i)=1\}$. Por eso el criterio debe
+enunciarse con cuantificadores: $\exists r$ con $w\cdot r\equiv1$ bloquea la
+dirección en $v_2=1$; $w\cdot r\equiv0$ para todo $r$ permite el levantamiento a
+$v_2\ge2$. En el caso particular de nulidad $\Ftwo$ igual a $1$, con único $r\ne0$,
+se obtiene la dicotomía exacta
+\[
+v_2\ge2\iff w\cdot r\equiv0\pmod2,\qquad
+v_2=1\iff w\cdot r\equiv1\pmod2.
+\]
+\end{remark}
+
+\subsection{Discrepancia con Corte 25 (errata)}
+
+La nota exploratoria de Corte 25 escribió, para $M_{69}$,
+\[
+b=[1,0,1,1,0,0],\qquad w=(0,1,1,1,1,1),
+\]
+y afirmó que $b\cdot w\equiv1\pmod2$ y que eso abría la capa $4$-primaria. El cálculo
+directo da
+\[
+b\cdot w=0\cdot0+0\cdot1+1\cdot0+1\cdot1+0\cdot1+0\cdot1=2\equiv0\pmod2.
+\]
+Además el vector que aparece en la obstrucción es el kernel derecho
+$r=[1,1,0,1,0,0]$ (de $M\bmod2$), no el kernel izquierdo $b$; y se tiene
+$w\cdot r=2\equiv0\pmod2$, en acuerdo con $v_2=2$. La formulación de Corte 25 queda
+retractada en los términos de la errata de la portada y de \texttt{ERRATA.md}.
+
+\subsection{Tabla de control}
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+matriz & $\SNF_p$ (valores $2$-ádicos) & $v_2^{\max}$ & $b\cdot w\bmod2$ & $w\cdot r\bmod2$ \\
+\midrule
+$M_{69}$ & $[0,0,0,0,0,2]$ & 2 & 0 & 0 \\
+$T_B$ ($3\times3$) & $[0,0,1]$ & 1 & 1 & 1 \\
+$K_5$ & $[0,0,0,0,2]$ & 2 & 0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+En una muestra aleatoria con semilla fija de matrices de rango pleno sobre $\Q$ y
+nulidad $\Ftwo$ igual a $1$, se obtuvieron los siguientes recuentos:
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$d$ & $w\cdot r=1\Rightarrow v_2=1$ & $w\cdot r=0\Rightarrow v_2\ge2$ & excepciones \\
+\midrule
+4 & 79 & 0 & 0 \\
+5 & 140 & 2 & 0 \\
+6 & 249 & 21 & 0 \\
+\midrule
+total & 468 & 23 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Esto es, $491$ casos y $0$ excepciones al criterio de la
+Proposición~\ref{prop:lift}.
+
+\section{Búsqueda constructiva del falsador de \texttt{H\_VALUACION}}
+
+\subsection{Forma obligada del falsador en \texorpdfstring{$n=3$}{n=3}}
+
+Si \texttt{H\_VALUACION} falla en $n=3,p=2$, existen $A,B$ con $R_M(A)=R_M(B)$,
+$V_2(A)=V_2(B)$ y $Z_J(A)\ne Z_J(B)$. Como el grado máximo observado es $3$,
+escribamos
+\[
+Z_J(B)-Z_J(A)=\delta_1 t+\delta_2 t^2+\delta_3 t^3.
+\]
+La igualdad de $R_M$ implica $\delta_1+\delta_2+\delta_3=0$; la igualdad de $V_2$
+implica $\delta_1+2\delta_2+3\delta_3=0$. Resolviendo,
+\[
+(\delta_1,\delta_2,\delta_3)=k\,(1,-2,1),\qquad k\in\Z.
+\]
+Por tanto, el falsador mínimo debe producir exactamente el patrón $(k,-2k,k)$ en
+$\{t^1,t^2,t^3\}$.
+
+\subsection{El átomo local existe en \texorpdfstring{$5\times5$}{5x5}}
+
+\[
+K_5=\begin{pmatrix}
+0&1&1&1&1\\1&0&1&1&1\\1&1&0&1&1\\1&1&1&0&1\\1&1&1&1&0
+\end{pmatrix},
+\qquad
+W_5=\begin{pmatrix}
+1&0&1&0&1\\1&0&0&1&1\\1&1&1&1&0\\1&1&0&0&0\\0&1&1&0&1
+\end{pmatrix}.
+\]
+Ambas tienen $\det=\pm4$, pero
+\[
+\SNF_p(K_5)=[0,0,0,0,2],\qquad \SNF_p(W_5)=[0,0,0,1,1].
+\]
+Con $s=1$, los exponentes son $4t^1+t^3$ para $K_5$ y $3t^1+2t^2$ para $W_5$, de
+modo que
+\[
+\Delta(t^1,t^2,t^3)=(-1,+2,-1)=-(1,-2,1).
+\]
+Así, el átomo de falsación existe localmente; la dificultad es empotrarlo en dos
+matrices con el mismo $R_M$ global y el mismo conteo de celdas.
+
+\subsection{Sondeos negativos y estado abierto}
+
+Los sondeos constructivos realizados en Corte 26 no produjeron un falsador:
+
+\begin{itemize}
+\item Extensiones de $K_5$ en $6\times6$: $64$ matrices base dieron $11$ grupos de
+huella $(R(2),R(3))$ sin ningún grupo con $Z_J$ distinto; una sonda exploratoria de
+$2048$ matrices dio $86$ huellas y $37666$ pares sin pares con $Z_J$ distinto dentro
+de cada huella.
+\item Vecino a distancia $2$ de $M_{69}$: gira $(0,1)$ y $(4,2)$; conserva
+$R(2)=305$ y $R(3)=4500$, pero ya difiere en $R(4)$ ($27061$ frente a $27053$),
+con $\delta=(18,-18,0)$ y $V$ de $4566$ a $4548$.
+\item Padding simétrico de $(A,B)$ a $8\times8$: de las $2^{13}$ máscaras solo
+cuatro conservan $R(2)$ y $R(3)$ (máscaras $0,55,140,2120$); ninguna produce
+$t^3$ y en todas $V(A_{\rm pad})\ne V(B_{\rm pad})$ ($13176/13188$,
+$14752/14728$, $15328/15364$, $15026/15008$).
+\item Bloque $11\times11$ $\operatorname{diag}(A,K_5)$ frente a
+$\operatorname{diag}(B,K_5)$: coincide en $n=2$ pero en $n=3$ difiere con
+$\delta=(+5184,+972,0)$; no conserva $R_M$.
+\end{itemize}
+
+En consecuencia, \texttt{H\_VALUACION} queda \textbf{abierta} (no falsada por estos
+caminos). La obstrucción observada es de empotramiento global en $R_M$, no de
+forma normal de Smith local. Permanece abierta también la frontera $9\times9$ con
+$\det=8$ de Corte 24.
+
+\section{Reproducibilidad, licencia y citación}
+
+Esta versión v2.0.0 amplía el Corte 23 publicado (v1.0.0, DOI 10.5281/zenodo.25540905)
+a los Cortes 23--26 e incorpora la errata vinculante de Corte 25, bajo el DOI de
+concepto 10.5281/zenodo.25540904.
+
+Todo el material computacional está en el paquete \texttt{torsion\_resonante v2.0.0},
+con manifiesto SHA-256 y verificador unificado:
+
+\begin{verbatim}
+python3.12 -B verificar_paquete.py            # PAQUETE_OK
+python3.12 -B cortes/corte26/torsion_resonante_corte26.py
+python3.12 -B -m unittest cortes/corte26/test_torsion_resonante_corte26.py -v
+\end{verbatim}
+
+El script de Corte 26 es Python 3.12 con enteros exactos y sin flotantes; en modo
+base tarda aproximadamente $2.9$\,s en esta máquina. Los recibos estructurados
+\texttt{recibo\_corte23.json}, \texttt{recibo\_corte24.json} y
+\texttt{recibo\_corte26.json} registran los hashes de los scripts y los veredictos.
+Licencia dual: código bajo GPL-3.0-or-later; notas, LaTeX/PDF y datos bajo
+CC BY 4.0 (véanse \texttt{LICENSE}, \texttt{LICENSE-CODE} y
+\texttt{LICENSE-TEXTS}). El antiguo paquete 23--25 queda superado por esta versión
+al contener la afirmación retractada de Corte 25.
+
+\begin{thebibliography}{9}
+\bibitem{c23} Proyecto \texttt{torsion\_resonante}, \emph{Corte 23: teorema de $R_M$
+y librería base}, paquete \texttt{torsion\_resonante v2.0.0}, 2026.
+\bibitem{c24} Proyecto \texttt{torsion\_resonante}, \emph{Corte 24: contraejemplo
+(A,B) en $6\times6$, DP de $Z_J$ y frontera $9\times9$}, paquete
+\texttt{torsion\_resonante v2.0.0}, 2026.
+\bibitem{c25} Proyecto \texttt{torsion\_resonante}, \emph{Corte 25 (exploratoria):
+autopsia de (A,B) y conjetura H\_VALUACION}, paquete \texttt{torsion\_resonante
+v2.0.0}, 2026. Incluye la afirmación retractada por la errata de Corte 26.
+\bibitem{c26} Proyecto \texttt{torsion\_resonante}, \emph{Corte 26: lema de celda de
+Fourier, corrección del criterio de levantamiento y búsqueda constructiva del
+falsador de H\_VALUACION}, paquete \texttt{torsion\_resonante v2.0.0}, 2026.
+\end{thebibliography}
+
+\end{document}

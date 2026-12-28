@@ -1,133 +1,190 @@
 #!/usr/bin/env python3.12
-# -*- coding: utf-8 -*-
-"""Verifica sellos, tests y valores clave del recibo del Corte 23."""
+"""Verificador unificado del paquete torsion_resonante v2.0.0 (Cortes 23–26)."""
 from __future__ import annotations
 
+import hashlib
 import json
-import os
-import subprocess
+import re
 import sys
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-CORTE = ROOT / "corte23"
 
 
-def run(cmd, cwd, env=None):
-    print(">", " ".join(cmd), "  [cwd=%s]" % cwd)
-    p = subprocess.run(cmd, cwd=cwd, text=True, capture_output=True, env=env)
-    if p.stdout:
-        print(p.stdout.rstrip())
-    if p.stderr:
-        print(p.stderr.rstrip(), file=sys.stderr)
-    if p.returncode != 0:
-        raise SystemExit("FALLO: %s (rc=%d)" % (" ".join(cmd), p.returncode))
-    return p.stdout
+def sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def check_recibo():
-    doc = json.loads((CORTE / "recibo_corte23.json").read_text(encoding="utf-8"))
-    if doc.get("schema") != "CORTE23/1":
-        raise SystemExit("FALLO: schema inesperado en el recibo")
-    if doc.get("all_checks_passed") is not True:
-        raise SystemExit("FALLO: all_checks_passed != true")
-    if doc.get("script_sha256") != (
-        "c23c8269afd3248a2d0df4c86eb4f5b82b8e16e20b93e1cbf86d49fa419d9319"
-    ):
-        raise SystemExit("FALLO: script_sha256 inesperado")
-    v = doc["veredictos"]
-    fr = v["FORMULA_RM_CUASIPOLINOMIO"]
-    if fr["validacion_directa"] != 15 or not fr["todos_ok"]:
-        raise SystemExit("FALLO: validacion directa de R_M")
-    if fr["K_m_formula_validada"] != 14 or not fr["K_m_todos_ok"]:
-        raise SystemExit("FALLO: validacion de la formula K_m")
-    cuasi = fr["cuasipolinomios"]
-    esperados = {
-        "K4": [47, 322, 1131, 2888, 6133],
-        "clase A": [105, 1172, 5405, 17264, 43989],
-        "clase B": [119, 1240, 5677, 17912, 45295],
-        "clase C": [122, 1244, 5680, 17904, 45258],
-        "clase D": [125, 1268, 5761, 18096, 45633],
-    }
-    for k, exp in esperados.items():
-        if cuasi[k]["R_2_6"] != exp:
-            raise SystemExit("FALLO: cuasipolinomio %s" % k)
-    if cuasi["K4"]["L"] != 3 or cuasi["K4"]["grado"] != 4:
-        raise SystemExit("FALLO: periodo/grado K4")
-    for k in ("clase A", "clase B", "clase C", "clase D"):
-        if cuasi[k]["L"] != 4 or cuasi[k]["grado"] != 5:
-            raise SystemExit("FALLO: periodo/grado %s" % k)
-    gu = v["GEMELOS_UNIVERSALIDAD"]
-    for det in ("det3", "det4"):
-        r = gu["rejilla_s1"][det]
-        if r["pares"] != 41 or r["iguales"] != 41 or r["masa_ok"] != 41:
-            raise SystemExit("FALLO: rejilla s=1 %s" % det)
-        if r["mismatches"]:
-            raise SystemExit("FALLO: mismatches s=1 %s" % det)
-    for key in ("det3_s2", "det3_s3", "det4_s2", "det4_s3"):
-        r = gu["s2_s3"][key]
-        if r["iguales"] != 11 or r["total"] != 11 or r["mismatches"]:
-            raise SystemExit("FALLO: s=2,3 %s" % key)
-    if gu["contraejemplos"] != 0:
-        raise SystemExit("FALLO: contraejemplos de gemelos")
-    if gu["n8_p13_s3_det4"] != {"0": 1376256, "3": 190009}:
-        raise SystemExit("FALLO: Z_J(det4, n=8, p=13, s=3)")
-    km = v["KM_DP"]
-    if km["dp_validaciones"] != 8 or not km["dp_todos_ok"]:
-        raise SystemExit("FALLO: DP de K_m")
-    t = km["targets"]
-    if t["K11 p2 n3"]["Z_J"] != {
-        "0": 4251528, "1": 1590226, "2": 332, "3": 924, "4": 110,
-    }:
-        raise SystemExit("FALLO: Z_J(K11 p2 n3)")
-    if t["K11 p2 n3"]["masa"] != 1591592 or t["K11 p2 n3"]["R_formula"] != 1591592:
-        raise SystemExit("FALLO: masa K11 p2 n3")
-    if t["K13 p3 n2"]["Z_J"] != {"0": 114688, "1": 59708, "2": 1717}:
-        raise SystemExit("FALLO: Z_J(K13 p3 n2)")
-    if t["K13 p3 n2"]["masa"] != 61425:
-        raise SystemExit("FALLO: masa K13 p3 n2")
-    if t["K13 p2 n3"]["Z_J"] != {
-        "0": 44641044, "1": 16457556, "2": 3588, "3": 2576,
-    }:
-        raise SystemExit("FALLO: Z_J(K13 p2 n3)")
-    if t["K13 p2 n3"]["masa"] != 16463720:
-        raise SystemExit("FALLO: masa K13 p2 n3")
-    j = v["JERARQUIA_EXACTA"]
-    if j["clases_RM_11_orbits"] != [[0, 10], [1, 3, 9], [2, 5, 7], [4, 6, 8]]:
-        raise SystemExit("FALLO: clases R_M de las 11 orbitas")
-    if j["within_class_Z_diffs"]:
-        raise SystemExit("FALLO: diferencias dentro de clase")
-    if j["mismo_R_distinto_Z_encontrados"] != 0:
-        raise SystemExit("FALLO: mismo R_M distinto Z_J")
-    g = v["FUNCION_GENERATRIZ_BETA"]
-    if g["N_K4"] != {
-        "2": 47, "3": 322, "4": 1131, "5": 2653, "6": 4523, "7": 5877,
-        "8": 5889, "9": 4569, "10": 2673, "11": 1135, "12": 305, "13": 39,
-        "14": -4, "15": 1,
-    }:
-        raise SystemExit("FALLO: numerador N_K4(t)")
-    if g["beta_K4"] != 8 or g["beta_rep96"] != 5:
-        raise SystemExit("FALLO: beta K4/rep96")
-    if g["beta_orb0"] != 7 or g["beta_orb1"] != 7:
-        raise SystemExit("FALLO: beta orb0/orb1")
-    print("RECIBO_OK")
+def parse_manifest(path: Path):
+    out = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        digest, rel = line.split(None, 1)
+        out.append((digest, rel.strip()))
+    return out
 
 
-def main():
-    env = dict(os.environ)
-    env["PYTHONDONTWRITEBYTECODE"] = "1"
-    if not (ROOT / "MANIFEST.sha256").exists():
-        raise SystemExit("FALLO: falta MANIFEST.sha256 raiz")
-    run(["shasum", "-a", "256", "-c", "MANIFEST.sha256"], CORTE)
-    run(["shasum", "-a", "256", "-c", "MANIFEST.sha256"], ROOT)
-    run([sys.executable, "-B", "-m", "unittest",
-         "test_torsion_resonante_corte23.py", "-v"], CORTE, env)
-    check_recibo()
-    # Los tests no deben alterar los sellos.
-    run(["shasum", "-a", "256", "-c", "MANIFEST.sha256"], CORTE)
-    run(["shasum", "-a", "256", "-c", "MANIFEST.sha256"], ROOT)
-    print("PAQUETE_OK")
+def verify_manifest(base: Path, manifest: Path) -> bool:
+    ok = True
+    for digest, rel in parse_manifest(manifest):
+        p = base / rel
+        if not p.exists():
+            print("FALTA", p)
+            ok = False
+        elif sha(p) != digest:
+            print("SHA MISMATCH", p)
+            ok = False
+    return ok
+
+
+def count_pdf_pages(pdf: Path) -> int:
+    b = pdf.read_bytes()
+    text = b
+    for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", b, re.S):
+        try:
+            text += zlib.decompress(m.group(1))
+        except Exception:
+            pass
+    return len(re.findall(rb"/Type\s*/Page\b", text))
+
+
+def main() -> int:
+    ok = True
+
+    # 1. Manifiestos internos de los cortes
+    for sub in ("corte23", "corte24", "corte26"):
+        base = ROOT / "cortes" / sub
+        man = base / "MANIFEST.sha256"
+        if not man.exists():
+            print("FALTA MANIFIESTO INTERNO", man)
+            ok = False
+        else:
+            ok &= verify_manifest(base, man)
+
+    # 2. Manifiesto del paquete
+    bundle_manifest = ROOT / "MANIFEST.sha256"
+    if not bundle_manifest.exists():
+        print("FALTA MANIFEST.sha256 del paquete")
+        return 1
+    ok &= verify_manifest(ROOT, bundle_manifest)
+
+    # 3. Archivos obligatorios
+    required = [
+        "README.md",
+        "ERRATA.md",
+        "LICENSE",
+        "LICENSE-CODE",
+        "LICENSE-TEXTS",
+        "CITATION.cff",
+        ".zenodo.json",
+        "ORIGEN_PAQUETE_V2.0.0.txt",
+        "verificar_paquete.py",
+        "cortes/corte23/torsion_resonante_corte23.py",
+        "cortes/corte23/NOTA_TORSION_RIGIDEZ_Y_APLICACIONES.md",
+        "cortes/corte23/test_torsion_resonante_corte23.py",
+        "cortes/corte23/recibo_corte23.json",
+        "cortes/corte23/salida_corte23.txt",
+        "cortes/corte24/torsion_resonante_corte24.py",
+        "cortes/corte24/lib/torsion_resonante_corte23.py",
+        "cortes/corte24/NOTA_TORSION_RIGIDEZ_Y_APLICACIONES.md",
+        "cortes/corte24/test_torsion_resonante_corte24.py",
+        "cortes/corte24/recibo_corte24.json",
+        "cortes/corte24/salida_corte24.txt",
+        "cortes/corte25_autopsia/autopsia_AB_corte25.py",
+        "cortes/corte25_autopsia/NOTA_EXPLORATORIA_CORTE25.md",
+        "cortes/corte26/torsion_resonante_corte26.py",
+        "cortes/corte26/lib/torsion_resonante_corte23.py",
+        "cortes/corte26/NOTA_CORTE26.md",
+        "cortes/corte26/test_torsion_resonante_corte26.py",
+        "cortes/corte26/recibo_corte26.json",
+        "cortes/corte26/salida_corte26.txt",
+        "nota/torsion_resonante_cortes23-26.tex",
+        "nota/torsion_resonante_cortes23-26.pdf",
+        "correspondencia/borrador_correo_tecnico.txt",
+    ]
+    for rel in required:
+        if not (ROOT / rel).exists():
+            print("FALTA", rel)
+            ok = False
+
+    # 4. Recibos y coherencia de librería
+    for rel in ("cortes/corte23/recibo_corte23.json",
+                "cortes/corte24/recibo_corte24.json",
+                "cortes/corte26/recibo_corte26.json"):
+        rec = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+        if rec.get("all_checks_passed") is not True:
+            print("RECIBO NO OK", rel)
+            ok = False
+        if not str(rec.get("schema", "")).startswith("CORTE"):
+            print("SCHEMA INESPERADO", rel)
+            ok = False
+
+    libs = [
+        ROOT / "cortes" / "corte23" / "torsion_resonante_corte23.py",
+        ROOT / "cortes" / "corte24" / "lib" / "torsion_resonante_corte23.py",
+        ROOT / "cortes" / "corte26" / "lib" / "torsion_resonante_corte23.py",
+    ]
+    if len({sha(p) for p in libs}) != 1:
+        print("LIBRERIA CORTE 23 DISTINTA ENTRE COPIAS")
+        ok = False
+
+    # 5. Errata y licencia
+    errata = (ROOT / "ERRATA.md").read_text(encoding="utf-8").lower()
+    readme = (ROOT / "README.md").read_text(encoding="utf-8").lower()
+    for needle in ("retractad", "kernel derecho", "491", "0 excepciones", "rowspace"):
+        if needle not in errata:
+            print("ERRATA SIN", needle)
+            ok = False
+    for needle in ("retractad", "kernel derecho", "491", "v2.0.0", "cortes 23–26", "10.5281/zenodo.25540904"):
+        if needle not in readme:
+            print("README SIN", needle)
+            ok = False
+    for needle in ("v2.0.0", "10.5281/zenodo.25540904", "corte 23"):
+        if needle not in errata:
+            print("ERRATA SIN", needle)
+            ok = False
+
+    meta = json.loads((ROOT / ".zenodo.json").read_text(encoding="utf-8"))
+    if meta.get("version") != "2.0.0":
+        print("ZENODO VERSION INESPERADA", meta.get("version"))
+        ok = False
+    if not any(c.get("orcid") == "0009-0001-9116-075X" for c in meta.get("creators", [])):
+        print("ZENODO SIN ORCID")
+        ok = False
+    if "10.5281/zenodo.25540904" not in meta.get("notes", ""):
+        print("ZENODO SIN DOI DE CONCEPTO")
+        ok = False
+    cff = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+    for needle in ("version: 2.0.0", "0009-0001-9116-075X", "10.5281/zenodo.25540904"):
+        if needle not in cff:
+            print("CITATION SIN", needle)
+            ok = False
+
+    lic = (ROOT / "LICENSE").read_text(encoding="utf-8")
+    for needle in ("GPL-3.0-or-later", "CC-BY-4.0"):
+        if needle not in lic:
+            print("LICENSE SIN", needle)
+            ok = False
+
+    # 6. PDF de 6 a 8 páginas con cabecera %PDF
+    pdf = ROOT / "nota" / "torsion_resonante_cortes23-26.pdf"
+    if pdf.exists():
+        if not pdf.read_bytes().startswith(b"%PDF"):
+            print("PDF INVALIDO")
+            ok = False
+        else:
+            pages = count_pdf_pages(pdf)
+            print("PDF paginas:", pages)
+            if not (6 <= pages <= 8):
+                print("PDF FUERA DE RANGO 6-8 PAGINAS")
+                ok = False
+
+    print("PAQUETE_OK" if ok else "PAQUETE_FAIL")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

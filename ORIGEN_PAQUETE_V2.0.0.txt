@@ -1,0 +1,62 @@
+ORIGEN Y CONTEXTO — torsion_resonante v2.0.0 (Cortes 23–26)
+===========================================================
+
+Fecha: 2026-12-28
+Estado: version v2.0.0 publicada en GitHub (tag/release v2.0.0) y en Zenodo
+(registro 25726539, DOI 10.5281/zenodo.25726539).
+Nueva version publicada del Corte 23 (torsion-resonante v1.0.0,
+registro Zenodo 25540905, DOI 10.5281/zenodo.25540905) bajo el concepto
+10.5281/zenodo.25540904. No reutiliza el DOI de version 25540905.
+
+Origen de las piezas fusionadas
+-------------------------------
+- archivo-frio/paquete_cortes_23_24_25/corte23  -> cortes/corte23
+- archivo-frio/paquete_cortes_23_24_25/corte24  -> cortes/corte24
+- archivo-frio/paquete_cortes_23_24_25/corte25_autopsia -> cortes/corte25_autopsia
+- archivo-frio/nota_torsion_resonante_corte26    -> cortes/corte26
+
+Motivo de la version v2.0.0
+---------------------------
+La version v2.0.0 expande el Corte 23 publicado (v1.0.0) a los Cortes 23-26
+e incorpora la errata vinculante de Corte 25. El antiguo
+archivo-frio/paquete_cortes_23_24_25.tar.gz NO debe publicarse: arrastra la
+afirmacion de Corte 25 sobre b·w ≡ 1 (mod 2) y la direccion opuesta del
+criterio de levantamiento. Corte 26 corrige eso con el kernel derecho r de
+M mod 2 (criterio con cuantificadores para/algún r) y se verifica en 491
+casos aleatorios con 0 excepciones. La errata vinculante esta en ERRATA.md
+y en la portada de README.md.
+
+Contenido respecto al paquete 23-25
+-----------------------------------
+- ERRATA.md y bloque de errata en README.md / nota LaTeX.
+- nota/torsion_resonante_cortes23-26.tex y PDF compilado con tectonic
+  (7 paginas, 6-8 requeridas).
+- correspondencia/borrador_correo_tecnico.txt (borrador de 8-10 lineas).
+- verificar_paquete.py unificado (manifiestos internos + manifiesto del
+  paquete + recibos + errata + licencia dual + rango de paginas PDF).
+- LICENSE, LICENSE-CODE (GPL-3.0-or-later), LICENSE-TEXTS (CC-BY-4.0).
+- cortes/corte26 incorporado al arbol final.
+- CITATION.cff y .zenodo.json para la version v2.0.0.
+- Firma/ORCID: José Alexis Román Martínez, ORCID 0009-0001-9116-075X,
+  Platino Labs.
+
+Integridad
+----------
+Cada copia de Corte 23, Corte 24 y Corte 26 conserva su MANIFEST.sha256
+interno y sus pruebas/recibos. Los originales en archivo-frio no se
+modificaron. La verificación final es:
+
+    cd torsion_resonante_v2.0.0
+    python3.12 -B verificar_paquete.py
+    # esperado: PAQUETE_OK
+
+Notas de preparacion
+--------------------
+1. Autor/ORCID inyectados en nota, README, ERRATA y correspondencia.
+2. Contactos especialistas: elegir y revisar antes de enviar.
+3. Publicacion en GitHub (commit, tag/release v2.0.0) y deposito en Zenodo
+   como nueva version de 25540905 bajo el concepto 25540904 realizados el
+   2026-12-28; DOI de version 10.5281/zenodo.25726539.
+4. El DOI de version 10.5281/zenodo.25726539 se inyecta en los artefactos
+   externos y en los metadatos del paquete; el DOI de concepto
+   10.5281/zenodo.25540904 se mantiene.
